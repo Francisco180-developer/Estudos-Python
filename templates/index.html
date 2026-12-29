@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Nota do ENEM</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {# Formata números no padrão brasileiro: 712.45 -> "712,45" #}
+  {% macro num(valor, casas=2) %}{{ ("%." ~ casas ~ "f")|format(valor)|replace(".", ",") }}{% endmacro %}
+  {# Peso sem casas desnecessárias: 2.0 -> "2", 3.5 -> "3,5" #}
+  {% macro peso(valor) %}{{ ("%g"|format(valor))|replace(".", ",") }}{% endmacro %}
+
+  <main class="container">
+    <header>
+      <h1>Calculadora de Nota do ENEM</h1>
+      <p class="subtitulo">Digite a nota TRI de cada área (a do seu boletim) e escolha a faculdade e o curso.</p>
+    </header>
+
+    {% if erros %}
+      <div class="erros">
+        <strong>Confira os campos:</strong>
+        <ul>
+          {% for erro in erros %}<li>{{ erro }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <form method="post" class="cartao">
+      <h2 class="secao">Suas notas</h2>
+      <div class="grade">
+        {% for chave, nome in areas.items() %}
+          <label class="campo">
+            <span class="rotulo">{{ nome }}</span>
+            <input type="number" name="{{ chave }}" min="0" max="1000" step="any"
+                   value="{{ valores.get(chave, '') }}" placeholder="0,0" required>
+          </label>
+        {% endfor %}
+      </div>
+
+      {% set fac = valores.get('faculdade', '') %}
+      <h2 class="secao">Faculdade e curso</h2>
+      <div class="grade">
+        <label class="campo">
+          <span class="rotulo">Faculdade de referência</span>
+          <select name="faculdade" id="faculdade">
+            <option value="" {% if not fac %}selected{% endif %}>Nenhuma (só média simples)</option>
+            {% for chave, uni in universidades.items() %}
+              <option value="{{ chave }}" title="{{ uni.nome_completo }}" {% if fac == chave %}selected{% endif %}>
+                {{ uni.nome }} ({{ uni.campus }})
+              </option>
+            {% endfor %}
+            <option value="{{ outra }}" {% if fac == outra %}selected{% endif %}>Outra (digitar os pesos)</option>
+          </select>
+        </label>
+
+        <label class="campo" id="campo-curso">
+          <span class="rotulo">Curso</span>
+          <select name="curso" id="curso">
+            {% for chave_uni, uni in universidades.items() %}
+              <optgroup label="{{ uni.nome }}" data-uni="{{ chave_uni }}">
+                {% for chave, curso in uni.cursos.items() %}
+                  <option value="{{ chave }}"
+                          {% if fac == chave_uni and valores.get('curso') == chave %}selected{% endif %}>
+                    {{ curso.nome }}
+                  </option>
+                {% endfor %}
+              </optgroup>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+
+      {% for chave_uni, uni in universidades.items() %}
+        <p class="dica info-uni" data-uni="{{ chave_uni }}">
+          {{ uni.nome_completo }} · SISU 2026 · Fonte: {{ uni.fonte }}.
+          {{ uni.observacao }}
+        </p>
+      {% endfor %}
+      <p class="dica info-uni" data-uni="">
+        Cada faculdade define os próprios pesos. Se a sua não está na lista,
+        escolha <strong>Outra</strong> e use os pesos do edital dela.
+      </p>
+
+      <details class="pesos" id="pesos-personalizados" {% if fac == outra %}open{% endif %}>
+        <summary>Pesos personalizados</summary>
+        <p class="dica">Só são usados quando a faculdade escolhida é “Outra”. Em branco = peso 1.</p>
+        <div class="grade grade-pesos">
+          {% for chave, nome in areas.items() %}
+            <label class="campo">
+              <span class="rotulo">{{ nome }}</span>
+              <input type="number" name="peso_{{ chave }}" min="0" max="10" step="any"
+                     value="{{ valores.get('peso_' ~ chave, '') }}" placeholder="1">
+            </label>
+          {% endfor %}
+        </div>
+      </details>
+
+      <button type="submit">Calcular</button>
+    </form>
+
+    {% if resultado %}
+      <section class="cartao resultado">
+        <div class="medias">
+          {% if titulo %}
+            <div class="media destaque">
+              <span class="media-rotulo">Nota em {{ titulo }}</span>
+              <span class="media-valor">{{ num(resultado.nota_final) }}</span>
+            </div>
+          {% endif %}
+          <div class="media">
+            <span class="media-rotulo">Média simples</span>
+            <span class="media-valor">{{ num(resultado.media_simples) }}</span>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Área</th>
+              <th>Nota TRI</th>
+              {% if titulo %}
+                <th>Peso</th>
+                <th>Conta na nota</th>
+              {% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for linha in resultado.linhas %}
+              <tr>
+                <td>{{ linha.nome }}</td>
+                <td class="numero">{{ num(linha.nota, 1) }}</td>
+                {% if titulo %}
+                  <td>{{ peso(linha.peso) }}</td>
+                  <td class="barra-celula">
+                    <span class="barra"><span style="width: {{ linha.participacao }}%"></span></span>
+                    <span class="pct">{{ num(linha.participacao, 0) }}%</span>
+                  </td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        {% if titulo %}
+          <p class="aviso">
+            Nota final = soma de (nota × peso) ÷ soma dos pesos ({{ peso(resultado.soma_pesos) }}).
+            A coluna “Conta na nota” mostra quanto cada área vale na nota do curso.
+          </p>
+        {% endif %}
+      </section>
+    {% endif %}
+  </main>
+
+  <script>
+    // Mostra no seletor "Curso" só os cursos da faculdade escolhida.
+    const faculdade = document.getElementById("faculdade");
+    const curso = document.getElementById("curso");
+    const campoCurso = document.getElementById("campo-curso");
+    const pesosPersonalizados = document.getElementById("pesos-personalizados");
+    const OUTRA = "{{ outra }}";
+
+    function atualizar(trocouFaculdade) {
+      const uni = faculdade.value;
+      const temCursos = uni !== "" && uni !== OUTRA;
+
+      campoCurso.hidden = !temCursos;
+      curso.disabled = !temCursos;
+
+      for (const grupo of curso.querySelectorAll("optgroup")) {
+        const visivel = grupo.dataset.uni === uni;
+        grupo.hidden = !visivel;
+        grupo.disabled = !visivel;
+      }
+
+      // Ao trocar de faculdade, seleciona o primeiro curso dela
+      const selecionado = curso.selectedOptions[0];
+      if (temCursos && (trocouFaculdade || !selecionado || selecionado.parentElement.dataset.uni !== uni)) {
+        const primeiro = curso.querySelector(`optgroup[data-uni="${uni}"] option`);
+        if (primeiro) primeiro.selected = true;
+      }
+
+      // Fonte/observação da faculdade escolhida
+      for (const info of document.querySelectorAll(".info-uni")) {
+        info.hidden = info.dataset.uni !== (temCursos ? uni : "");
+      }
+
+      pesosPersonalizados.hidden = uni !== OUTRA;
+      if (uni === OUTRA) pesosPersonalizados.open = true;
+    }
+
+    faculdade.addEventListener("change", () => atualizar(true));
+    atualizar(false);
+  </script>
+</body>
+</html>

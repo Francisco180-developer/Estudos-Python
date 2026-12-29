@@ -1,0 +1,224 @@
+:root {
+  --fundo: #f3f5f9;
+  --cartao: #ffffff;
+  --texto: #1d2433;
+  --suave: #5f6b80;
+  --borda: #dde2ec;
+  --primaria: #2f5bea;
+  --primaria-escura: #2448c0;
+  --destaque-fundo: #eaf0ff;
+  --erro: #b42318;
+  --erro-fundo: #fef3f2;
+  --raio: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+header { margin-bottom: 24px; }
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitulo { margin: 0; color: var(--suave); }
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 24px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+/* ---------- Formulário ---------- */
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.campo { display: flex; flex-direction: column; gap: 6px; }
+
+.rotulo { font-weight: 600; font-size: 0.95rem; }
+
+.secao {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+
+.secao:not(:first-child) { margin-top: 26px; }
+
+select { cursor: pointer; }
+
+[hidden] { display: none !important; }
+
+.info-uni { margin-top: 12px; }
+
+input[type="number"], select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: var(--texto);
+}
+
+input[type="number"]:focus, select:focus {
+  outline: none;
+  border-color: var(--primaria);
+  box-shadow: 0 0 0 3px rgba(47, 91, 234, 0.18);
+}
+
+.pesos {
+  margin-top: 20px;
+  border-top: 1px solid var(--borda);
+  padding-top: 16px;
+}
+
+.pesos summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primaria);
+}
+
+.dica { color: var(--suave); font-size: 0.9rem; margin: 8px 0 12px; }
+
+.grade-pesos { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+
+.grade-pesos .rotulo { font-weight: 500; font-size: 0.85rem; }
+
+button {
+  margin-top: 24px;
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primaria);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover { background: var(--primaria-escura); }
+
+/* ---------- Erros ---------- */
+
+.erros {
+  background: var(--erro-fundo);
+  color: var(--erro);
+  border: 1px solid #fecdca;
+  border-radius: var(--raio);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.erros ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* ---------- Resultado ---------- */
+
+.resultado { margin-top: 24px; }
+
+.medias {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.media {
+  flex: 1;
+  min-width: 180px;
+  padding: 16px 20px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.media.destaque {
+  background: var(--destaque-fundo);
+  border-color: #c7d5ff;
+}
+
+.media-rotulo { color: var(--suave); font-size: 0.9rem; }
+
+.media-valor {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--borda);
+}
+
+th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--suave);
+}
+
+td { font-variant-numeric: tabular-nums; }
+
+td.numero { font-weight: 700; }
+
+.barra-celula {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.barra {
+  flex: 1;
+  max-width: 140px;
+  height: 8px;
+  background: #edf0f6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  background: var(--primaria);
+  border-radius: 999px;
+}
+
+.pct { color: var(--suave); font-size: 0.9rem; min-width: 36px; }
+
+tbody tr:last-child td { border-bottom: none; }
+
+.aviso {
+  margin: 20px 0 0;
+  font-size: 0.88rem;
+  color: var(--suave);
+}
+
+@media (max-width: 520px) {
+  .barra { display: none; }
+}
