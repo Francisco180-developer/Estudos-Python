@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<h1>{{ partida.chave }} fez {{ partida.pontos }} pontos nesta rodada</h1>
+
+<section class="carta">
+    <h2>Placar</h2>
+    {% include 'placar.html' %}
+</section>
+
+<form action="/sortear" method="POST">
+    <button type="submit" class="grande">Rolar os dados de novo</button>
+</form>
+<p class="regras"><a href="/">Adicionar mais jogadores</a></p>
+{% endblock %}

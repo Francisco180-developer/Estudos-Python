@@ -1,0 +1,7 @@
+[
+    {"descricao": "Lanche", "valor": 25, "categoria": "Comida"},
+    {"descricao": "Uber", "valor": 18, "categoria": "Transporte"},
+    {"descricao": "Pizza", "valor": 60, "categoria": "Comida"},
+    {"descricao": "Cinema", "valor": 32, "categoria": "Lazer"},
+    {"descricao": "Ônibus", "valor": 9, "categoria": "Transporte"}
+]

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<h1>Role os dados e responda</h1>
+<p class="regras">A soma dos dois dados é o nível das perguntas. Cada acerto vale os pontos do nível: tirou 9, cada resposta certa vale 9.</p>
+
+<section class="carta">
+    <h2>Jogadores</h2>
+
+    {% if placar %}
+        {% include 'placar.html' %}
+    {% else %}
+        <p>Ninguém entrou ainda. Adicione o primeiro jogador.</p>
+    {% endif %}
+
+    <form action="/adicionar" method="POST" class="linha">
+        <label for="nome">Nome do jogador</label>
+        <input type="text" id="nome" name="nome" maxlength="20" autocomplete="off">
+        <button type="submit" class="claro">Adicionar</button>
+    </form>
+
+    {% if aviso %}
+    <p class="aviso">{{ aviso }}</p>
+    {% endif %}
+</section>
+
+{% if placar %}
+<form action="/sortear" method="POST">
+    <button type="submit" class="grande">Rolar os dados</button>
+</form>
+{% endif %}
+{% endblock %}

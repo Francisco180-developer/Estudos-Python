@@ -1,0 +1,309 @@
+/* ============================================================
+   CORES: mude aqui e o site inteiro muda junto
+   ============================================================ */
+:root {
+    --mesa: #1d3fbb;
+    --mesa-escura: #142c85;
+    --carta: #ffffff;
+    --texto: #14204d;
+    --amarelo: #ffd02e;
+    --vermelho: #d92b3a;
+    --verde: #12804a;
+    --linha: #d5dbf0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--mesa);
+    color: white;
+    font-family: Bahnschrift, "Trebuchet MS", Verdana, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.topo {
+    background: var(--mesa-escura);
+    padding: 14px 20px;
+    text-align: center;
+}
+
+.topo a {
+    color: var(--amarelo);
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: 38px;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+}
+
+.regras {
+    margin: 0 0 28px;
+    color: #dfe6ff;
+}
+
+form + .regras {
+    margin-top: 20px;
+}
+
+.regras a {
+    color: var(--amarelo);
+}
+
+/* ============================================================
+   CARTA: a caixa branca com a pergunta, o resultado e o placar
+   ============================================================ */
+.carta {
+    margin-bottom: 24px;
+    padding: 28px;
+    background: var(--carta);
+    color: var(--texto);
+    border-radius: 18px;
+    box-shadow: 0 8px 0 var(--mesa-escura);
+    overflow-wrap: anywhere;
+}
+
+.carta p {
+    margin: 0 0 12px;
+}
+
+.pergunta {
+    margin-bottom: 28px;
+    font-size: 30px;
+}
+
+.acertou h1 {
+    color: var(--verde);
+}
+
+.errou h1 {
+    color: var(--vermelho);
+}
+
+.gabarito {
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.aviso {
+    margin-top: 14px !important;
+    color: var(--vermelho);
+    font-weight: bold;
+}
+
+.situacao {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 20px;
+    margin-bottom: 14px;
+    font-weight: bold;
+}
+
+/* ============================================================
+   FORMULÁRIOS E BOTÕES
+   ============================================================ */
+.linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.linha label {
+    width: 100%;
+}
+
+input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 14px;
+    border: 2px solid #7a88bd;
+    border-radius: 10px;
+    background: white;
+    color: var(--texto);
+    font: inherit;
+}
+
+button,
+.botao {
+    display: inline-block;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: var(--amarelo);
+    color: var(--texto);
+    font: inherit;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.botao:hover {
+    background: #ffdf6b;
+}
+
+.claro {
+    background: #e3e8fa;
+}
+
+.claro:hover {
+    background: var(--linha);
+}
+
+.grande {
+    width: 100%;
+    padding: 18px;
+    font-size: 22px;
+}
+
+input:focus-visible {
+    outline: 3px solid var(--amarelo);
+    border-color: var(--texto);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+.carta button:focus-visible {
+    outline-color: var(--mesa);
+}
+
+/* ============================================================
+   PLACAR
+   ============================================================ */
+.placar {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: lugar;
+}
+
+.placar li {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--linha);
+    counter-increment: lugar;
+}
+
+.placar li::before {
+    content: counter(lugar);
+    width: 24px;
+    color: #5a689e;
+}
+
+.placar .nome {
+    flex: 1;
+}
+
+.placar .pontos {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.placar li:first-child {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* ============================================================
+   DADOS
+   Cada bolinha é um radial-gradient (um círculo de cor).
+   As variáveis guardam as 7 posições possíveis no dado.
+   ============================================================ */
+.dados {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin: 40px 0 28px;
+}
+
+.dado {
+    --bola: radial-gradient(circle, white 0 11px, transparent 12px);
+    --cima-esq: var(--bola) -38px -38px;
+    --cima-dir: var(--bola) 38px -38px;
+    --meio-esq: var(--bola) -38px 0;
+    --meio: var(--bola) 0 0;
+    --meio-dir: var(--bola) 38px 0;
+    --baixo-esq: var(--bola) -38px 38px;
+    --baixo-dir: var(--bola) 38px 38px;
+
+    width: 132px;
+    height: 132px;
+    border-radius: 26px;
+    box-shadow: 0 8px 0 var(--mesa-escura);
+    animation: rolar 0.8s ease-out;
+}
+
+.segundo {
+    animation-duration: 1.1s;
+}
+
+.face-1 { background: var(--meio), var(--vermelho); }
+.face-2 { background: var(--cima-esq), var(--baixo-dir), var(--vermelho); }
+.face-3 { background: var(--cima-esq), var(--meio), var(--baixo-dir), var(--vermelho); }
+.face-4 { background: var(--cima-esq), var(--cima-dir), var(--baixo-esq), var(--baixo-dir), var(--vermelho); }
+.face-5 { background: var(--cima-esq), var(--cima-dir), var(--meio), var(--baixo-esq), var(--baixo-dir), var(--vermelho); }
+.face-6 { background: var(--cima-esq), var(--cima-dir), var(--meio-esq), var(--meio-dir), var(--baixo-esq), var(--baixo-dir), var(--vermelho); }
+
+/* Sem isto, as bolinhas se repetiriam como um azulejo */
+.dado { background-repeat: no-repeat; }
+
+@keyframes rolar {
+    from { transform: translate(-160px, -90px) rotate(-540deg); }
+    70%  { transform: translate(0, 0) rotate(14deg); }
+    to   { transform: rotate(0); }
+}
+
+.soma {
+    margin: 0 0 6px;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.centro {
+    text-align: center;
+}
+
+/* ============================================================
+   CELULAR, E QUEM PREFERE MENOS ANIMAÇÃO
+   ============================================================ */
+@media (max-width: 480px) {
+    main { padding-top: 28px; }
+    h1 { font-size: 30px; }
+    .pergunta, .gabarito { font-size: 25px; }
+    .carta { padding: 22px 18px; }
+    .dados { gap: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dado { animation: none; }
+}

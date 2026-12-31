@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<div class="situacao">
+    <span>{{ partida.chave }}</span>
+    <span>Nível {{ partida.numero }}</span>
+    <span>Pergunta {{ partida.posicao + 1 }} de {{ total }}</span>
+</div>
+
+<section class="carta {{ partida.situacao }}">
+    {% if partida.situacao == 'acertou' %}
+    <h1>Certo! +{{ partida.numero }} pontos</h1>
+    {% else %}
+    <h1>Não foi dessa vez</h1>
+    {% endif %}
+
+    <p>{{ carta.pergunta }}</p>
+    <p class="gabarito">{{ carta.resposta }}</p>
+
+    {% if partida.situacao == 'errou' %}
+        {% if partida.resposta %}
+        <p>Você respondeu: {{ partida.resposta }}</p>
+        {% else %}
+        <p>Você não respondeu.</p>
+        {% endif %}
+
+        <form action="/corrigir" method="POST" class="linha">
+            <label for="resposta2">Foi só erro de digitação? Escreva a resposta certa e ganhe o ponto.</label>
+            <input type="text" id="resposta2" name="resposta2" autocomplete="off">
+            <button type="submit" class="claro">Validar</button>
+        </form>
+    {% endif %}
+</section>
+
+<form action="/proxima" method="POST">
+    <button type="submit" class="grande" autofocus>
+        {% if ultima %}Ver o placar{% else %}Próxima pergunta{% endif %}
+    </button>
+</form>
+{% endblock %}

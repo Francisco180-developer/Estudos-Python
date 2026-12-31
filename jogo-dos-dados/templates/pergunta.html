@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<div class="situacao">
+    <span>{{ partida.chave }}</span>
+    <span>Nível {{ partida.numero }}</span>
+    <span>Pergunta {{ partida.posicao + 1 }} de {{ total }}</span>
+</div>
+
+<section class="carta">
+    <h1 class="pergunta">{{ carta.pergunta }}</h1>
+
+    <form action="/responder" method="POST" class="linha">
+        <label for="resposta">Sua resposta</label>
+        <input type="text" id="resposta" name="resposta" autocomplete="off" autofocus>
+        <button type="submit">Responder</button>
+    </form>
+</section>
+
+<p class="regras">Maiúscula e minúscula tanto faz, mas acento conta.</p>
+{% endblock %}

@@ -1,0 +1,9 @@
+<!-- Pedaço usado na página inicial e na do fim da rodada -->
+<ol class="placar">
+    {% for nome, pontos in placar %}
+    <li>
+        <span class="nome">{{ nome }}</span>
+        <span class="pontos">{{ pontos }}</span>
+    </li>
+    {% endfor %}
+</ol>

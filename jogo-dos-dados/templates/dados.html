@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<h1 class="centro">Vez de {{ partida.chave }}</h1>
+
+<!-- O número do dado vira uma classe (face-1 até face-6), e o CSS desenha as bolinhas -->
+<div class="dados">
+    <div class="dado face-{{ partida.dado1 }}" role="img" aria-label="Dado 1: {{ partida.dado1 }}"></div>
+    <div class="dado segundo face-{{ partida.dado2 }}" role="img" aria-label="Dado 2: {{ partida.dado2 }}"></div>
+</div>
+
+<p class="soma">{{ partida.dado1 }} + {{ partida.dado2 }} = nível {{ partida.numero }}</p>
+<p class="regras centro">São {{ total }} perguntas, valendo {{ partida.numero }} pontos cada.</p>
+
+<a href="/pergunta" class="botao grande">Ver as perguntas</a>
+{% endblock %}
